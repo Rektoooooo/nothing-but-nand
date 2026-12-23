@@ -35,34 +35,34 @@ Nothing on the way down is a video. The lights you see on the chip are the real 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/chip.webp" alt="The whole chip: the program on the left, the picture memory with the bricks in it on the right"><br><sub><b>Go inside.</b> Scroll or pinch. The picture memory really holds the picture.</sub></td>
-    <td width="50%"><img src="docs/images/logic.webp" alt="The arithmetic block with glowing wires, slowed down 15,000 times"><br><sub><b>Slow down time.</b> From real time to one gate after another.</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/chip.webp" alt="The whole chip: the program on the left, the picture memory with the bricks in it on the right"><br><sub><b>Go inside.</b> Scroll or pinch. The picture memory really holds the picture.</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/logic.webp" alt="The arithmetic block with glowing wires, slowed down 15,000 times"><br><sub><b>Slow down time.</b> From real time to one gate after another.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/follow-a-signal.webp" alt="A glowing trail running from gate to gate through the clock block"><br><sub><b>Follow a signal.</b> From one beat of the clock to one pixel, through every gate on the way.</sub></td>
-    <td width="50%"><img src="docs/images/broken-gate.webp" alt="The console with a garbled screen, and a box that explains what the jammed gate does"><br><sub><b>Break a gate.</b> Jam any switch and the page works out what it did to the game.</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/follow-a-signal.webp" alt="A glowing trail running from gate to gate through the clock block"><br><sub><b>Follow a signal.</b> From one beat of the clock to one pixel, through every gate on the way.</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/broken-gate.webp" alt="The console with a garbled screen, and a box that explains what the jammed gate does"><br><sub><b>Break a gate.</b> Jam any switch and the page works out what it did to the game.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gate.webp" alt="A row of NAND gates in three dimensions, with one gate's inputs, output, supply and ground labelled"><br><sub><b>One gate.</b> Four transistors each, 51,956 in all.</sub></td>
-    <td width="50%"><img src="docs/images/atoms.webp" alt="A silicon crystal with bright electrons moving through it"><br><sub><b>The bottom.</b> Electrons cross the crystal only while that transistor is on.</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/gate.webp" alt="A row of NAND gates in three dimensions, with one gate's inputs, output, supply and ground labelled"><br><sub><b>One gate.</b> Four transistors each, 51,956 in all.</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/atoms.webp" alt="A silicon crystal with bright electrons moving through it"><br><sub><b>The bottom.</b> Electrons cross the crystal only while that transistor is on.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/snake.webp" alt="Snake running on the same console"><br><sub><b>Play Snake.</b> <a href="https://nand.sebthe.dev/?snake">Another program</a>, the same processor.</sub></td>
-    <td width="50%"><img src="docs/images/triangle.webp" alt="Sierpinski's triangle on the console's screen"><br><sub><b><a href="#write-your-own-program">Write your own.</a></b> 25 instructions drew this.</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/snake.webp" alt="Snake running on the same console"><br><sub><b>Play Snake.</b> <a href="https://nand.sebthe.dev/?snake">Another program</a>, the same processor.</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/triangle.webp" alt="Sierpinski's triangle on the console's screen"><br><sub><b><a href="#write-your-own-program">Write your own.</a></b> 25 instructions drew this.</sub></td>
   </tr>
 </table>
 
 It works on phones too:
 
 <p align="center">
-  <img src="docs/images/phone-console.webp" width="250" alt="The console on a phone">
-  <img src="docs/images/phone-chip.webp" width="250" alt="The chip on a phone">
-  <img src="docs/images/phone-gate.webp" width="250" alt="One gate on a phone">
+  <img src="docs/images/phone-console.webp" width="240" alt="The console on a phone">&nbsp;&nbsp;
+  <img src="docs/images/phone-chip.webp" width="240" alt="The chip on a phone">&nbsp;&nbsp;
+  <img src="docs/images/phone-gate.webp" width="240" alt="One gate on a phone">
 </p>
 
 ## The numbers
 
-| | |
+| Part | Details |
 |---|---|
 | Processor | 8-bit, 8 registers, one instruction per clock cycle |
 | Clock | 7,200 cycles per second |
@@ -76,7 +76,7 @@ It works on phones too:
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   A["Game in assembly<br>js/game.js"] -->|js/asm.js| B["239 instructions"]
   B -->|js/chip.js| C["12,989 NAND gates"]
   C -->|js/layout.js| D["A place for every gate,<br>a path for every wire"]
@@ -154,7 +154,7 @@ The screen is 32 by 32 pixels and lives at addresses 0 to 127, four bytes for ea
 node test/all.js
 ```
 
-Plain Node, no packages, about 20 seconds. Among other things they check that:
+Plain Node, no packages, done in under a minute. Among other things they check that:
 
 - random programs do exactly the same on the gates as on a separate emulator, written only from the instruction set document
 - both games run on the same processor, gate for gate
@@ -164,7 +164,7 @@ Plain Node, no packages, about 20 seconds. Among other things they check that:
 
 ## Where things are
 
-| | |
+| Files | What they do |
 |---|---|
 | `js/hdl.js`, `js/chip.js` | The chip, described in gates |
 | `js/asm.js`, `js/game.js`, `js/snake.js` | The assembler and the two games |
