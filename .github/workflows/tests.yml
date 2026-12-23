@@ -38,6 +38,9 @@ jobs:
           repository: Rektoooooo/nand.sebthe.dev
           ssh-key: ${{ secrets.SITE_KEY }}
       - run: |
+          # running an old one again must not bring it back
+          newest=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
+          [ "$newest" = "$GITHUB_SHA" ] || { echo "main is already at $newest"; exit 0; }
           echo "$GITHUB_SHA" > version
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
