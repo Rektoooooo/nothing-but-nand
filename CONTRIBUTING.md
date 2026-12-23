@@ -29,4 +29,4 @@ If you changed something you can see, look at it on a wide window and on a phone
 
 ## Adding a game
 
-A game is a program of at most 256 instructions. [docs/isa.md](docs/isa.md) has the instruction set. `js/snake.js` is a good example to start from, and its entry in `NN.games` in `js/words.js` tells the page what to call it, what colors the screen has and which gates are fun to break. `test/snake.js` shows how to play a game thousands of times without a screen.
+A game is a program of at most 256 instructions. [docs/isa.md](docs/isa.md) has the instruction set. `js/snake.js` is a good example to start from, and its entry in `NN.games` in `js/words.js` tells the page what to call it, what colors the screen has and which gates are fun to break. The page only switches between two games for now, so a third one also needs a way to be chosen: look for `NN.choose` and `NN.swap` in `js/app.js`. `test/snake.js` shows how to play a game thousands of times without a screen.
