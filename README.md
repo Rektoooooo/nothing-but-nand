@@ -180,6 +180,6 @@ A third game would be great. So would bug reports and clearer explanations. See 
 
 ## Who made this
 
-[Claude Opus 5.6](https://www.anthropic.com/claude) and [@sebthedev](https://sebthe.dev). The task was to build anything it liked that would show what it can do. This is what it came up with.
+[Claude Opus 5.6](https://www.anthropic.com/claude) and [@Rektoooooo](https://x.com/Rektoooooo) ([sebthe.dev](https://sebthe.dev)). The task was to build anything it liked that would show what it can do. This is what it came up with.
 
 [MIT License](LICENSE). The typefaces are Handjet, Martian Mono and Schibsted Grotesk, loaded from Google Fonts.
