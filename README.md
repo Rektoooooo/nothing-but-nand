@@ -110,7 +110,7 @@ python3 -m http.server 4173
 
 Then open http://localhost:4173.
 
-The live site is published from [its own repo](https://github.com/Rektoooooo/nand.sebthe.dev), with the same files.
+Every push to `main` that passes the tests goes live on https://nand.sebthe.dev by itself. A [small repo](https://github.com/Rektoooooo/nand.sebthe.dev) next to this one does the publishing.
 
 ## Write your own program
 

@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# a newer push stops an older run, so that an old version never goes live after a new one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -17,3 +22,25 @@ jobs:
         with:
           node-version: 22
       - run: node test/all.js
+
+  # Tells https://github.com/Rektoooooo/nand.sebthe.dev, which publishes the live site, to use this version.
+  publish:
+    needs: tests
+    # never from a pull request or a fork
+    if: github.event_name == 'push' && github.repository == 'Rektoooooo/nothing-but-nand'
+    runs-on: ubuntu-latest
+    environment:
+      name: live
+      url: https://nand.sebthe.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Rektoooooo/nand.sebthe.dev
+          ssh-key: ${{ secrets.SITE_KEY }}
+      - run: |
+          echo "$GITHUB_SHA" > version
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Publish nothing-but-nand ${GITHUB_SHA::8}"
+          git push
